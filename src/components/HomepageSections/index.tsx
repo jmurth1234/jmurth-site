@@ -10,7 +10,7 @@ import {
   getMediaUrl,
   getPersonName,
 } from '@/lib/site'
-import Link from 'next/link'
+import TrackedLink from '@/components/TrackedLink'
 import { Media, Project } from 'payload-types'
 
 type Cta = {
@@ -69,24 +69,6 @@ const getLimit = (limit?: number | null, fallback = 4) => {
   return Math.min(limit, 12)
 }
 
-function CmsLink({ cta, className }: { cta?: Cta | null; className?: string }) {
-  if (!cta?.href || !cta.label) return null
-
-  if (cta.href.startsWith('/')) {
-    return (
-      <Link href={cta.href} className={className}>
-        {cta.label}
-      </Link>
-    )
-  }
-
-  return (
-    <a href={cta.href} className={className} target="_blank" rel="noopener noreferrer">
-      {cta.label}
-    </a>
-  )
-}
-
 function SectionIntro({ title, intro }: { title?: string | null; intro?: unknown }) {
   const introText = typeof intro === 'string' ? intro : null
 
@@ -134,8 +116,28 @@ function HeroSection({
           <p>{siteSettings?.professionalBio}</p>
         ) : null}
         <div className="button-row">
-          <CmsLink cta={primaryCta} className="button primary" />
-          <CmsLink cta={secondaryCta} className="button secondary" />
+          {primaryCta.href && (
+            <TrackedLink
+              href={primaryCta.href}
+              className="button primary"
+              eventName="hero_cta_clicked"
+              eventProperties={{ label: primaryCta.label, position: 'primary' }}
+              external={!primaryCta.href.startsWith('/')}
+            >
+              {primaryCta.label}
+            </TrackedLink>
+          )}
+          {secondaryCta.href && (
+            <TrackedLink
+              href={secondaryCta.href}
+              className="button secondary"
+              eventName="hero_cta_clicked"
+              eventProperties={{ label: secondaryCta.label, position: 'secondary' }}
+              external={!secondaryCta.href.startsWith('/')}
+            >
+              {secondaryCta.label}
+            </TrackedLink>
+          )}
         </div>
       </div>
 
@@ -193,9 +195,13 @@ function FeaturedProjectsSection({
           <ProjectSummary key={project.id} project={project} />
         ))}
 
-        <Link className="card action-card" href="/projects">
+        <TrackedLink
+          href="/projects"
+          className="card action-card"
+          eventName="see_all_projects_clicked"
+        >
           <span>See All Projects</span>
-        </Link>
+        </TrackedLink>
       </CardArea>
     </PageSection>
   )
@@ -216,9 +222,13 @@ function LatestPostsSection({ section, posts }: { section: HomepageSection; post
           <PostSummary key={post.id} post={post} />
         ))}
 
-        <Link href="/posts" className="card action-card">
+        <TrackedLink
+          href="/posts"
+          className="card action-card"
+          eventName="read_more_posts_clicked"
+        >
           <span>Read More Posts</span>
-        </Link>
+        </TrackedLink>
       </CardArea>
     </PageSection>
   )
@@ -235,13 +245,20 @@ function ContactCtaSection({ section }: { section: HomepageSection }) {
       </div>
       {!!links.length && (
         <div className="button-row">
-          {links.map((link, index) => (
-            <CmsLink
-              key={link.id || link.href}
-              cta={link}
-              className={index === 0 ? 'button primary' : 'button secondary'}
-            />
-          ))}
+          {links.map((link, index) =>
+            link.href && link.label ? (
+              <TrackedLink
+                key={link.id || link.href}
+                href={link.href}
+                className={index === 0 ? 'button primary' : 'button secondary'}
+                eventName="contact_cta_clicked"
+                eventProperties={{ label: link.label, position: index }}
+                external={!link.href.startsWith('/')}
+              >
+                {link.label}
+              </TrackedLink>
+            ) : null,
+          )}
         </div>
       )}
     </section>

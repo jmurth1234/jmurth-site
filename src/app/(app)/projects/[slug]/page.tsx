@@ -1,6 +1,7 @@
 import getPayload from '@/lib/payload-getter'
 import PageHeader from '@/components/PageHeader'
 import ContentArea from '@/components/ContentArea'
+import TrackPageView from '@/components/TrackPageView'
 import { ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
@@ -121,6 +122,14 @@ const Page = async (props: PageParams) => {
 
   return (
     <main>
+      <TrackPageView
+        eventName="project_viewed"
+        properties={{
+          project_title: project.title,
+          project_slug: project.slug,
+          project_state: project.state,
+        }}
+      />
       <ProjectJsonLd project={projectDetails} siteSettings={siteSettings} />
       <PageHeader
         title={project.title}

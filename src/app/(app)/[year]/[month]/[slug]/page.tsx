@@ -1,6 +1,7 @@
 import getPayload from '@/lib/payload-getter'
 import PageHeader from '@/components/PageHeader'
 import ContentArea from '@/components/ContentArea'
+import TrackPageView from '@/components/TrackPageView'
 import { ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
@@ -37,6 +38,14 @@ const Page = async (props: PageParams) => {
 
   return (
     <main>
+      <TrackPageView
+        eventName="post_viewed"
+        properties={{
+          post_title: post.title,
+          post_url: canonicalPath,
+          published_at: post.createdAt,
+        }}
+      />
       <JsonLd
         data={{
           '@context': 'https://schema.org',

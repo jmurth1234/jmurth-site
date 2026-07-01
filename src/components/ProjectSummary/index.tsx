@@ -1,7 +1,9 @@
+'use client'
 import React from 'react'
 import { Project } from 'payload-types'
 
 import Link from 'next/link'
+import posthog from 'posthog-js'
 
 interface Props {
   project: Project
@@ -52,14 +54,40 @@ export default function ProjectSummary({ project }: Props) {
         </li>
         {project.source && (
           <li>
-            <a href={project.source} target="_blank" rel="noopener noreferrer" className="text-link">
+            <a
+              href={project.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+              onClick={() =>
+                posthog.capture('project_external_link_clicked', {
+                  project_title: project.title,
+                  project_slug: project.slug,
+                  link_type: 'source_code',
+                  url: project.source,
+                })
+              }
+            >
               Source Code
             </a>
           </li>
         )}
         {project.site && (
           <li>
-            <a href={project.site} target="_blank" rel="noopener noreferrer" className="text-link">
+            <a
+              href={project.site}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+              onClick={() =>
+                posthog.capture('project_external_link_clicked', {
+                  project_title: project.title,
+                  project_slug: project.slug,
+                  link_type: 'project_site',
+                  url: project.site,
+                })
+              }
+            >
               Project Site
             </a>
           </li>

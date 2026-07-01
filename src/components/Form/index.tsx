@@ -2,6 +2,7 @@
 import type { Form as FormType } from '@payloadcms/plugin-form-builder/types'
 
 import { useRouter } from 'next/navigation'
+import posthog from 'posthog-js'
 import React, { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -94,9 +95,16 @@ export const FormBlock: React.FC<
           if (req.status >= 400) {
             setIsLoading(false)
 
+            const errorMessage = res.errors?.[0]?.message || 'Internal Server Error'
             setError({
-              message: res.errors?.[0]?.message || 'Internal Server Error',
+              message: errorMessage,
               status: res.status,
+            })
+
+            posthog.capture('form_submission_error', {
+              form_id: formID,
+              status: req.status,
+              error_message: errorMessage,
             })
 
             return
@@ -104,6 +112,11 @@ export const FormBlock: React.FC<
 
           setIsLoading(false)
           setHasSubmitted(true)
+
+          posthog.capture('form_submitted', {
+            form_id: formID,
+            confirmation_type: confirmationType,
+          })
 
           if (confirmationType === 'redirect' && redirect) {
             const { url } = redirect
@@ -117,6 +130,11 @@ export const FormBlock: React.FC<
           setIsLoading(false)
           setError({
             message: 'Something went wrong.',
+          })
+          posthog.captureException(err)
+          posthog.capture('form_submission_error', {
+            form_id: formID,
+            error_message: 'Something went wrong.',
           })
         }
       }

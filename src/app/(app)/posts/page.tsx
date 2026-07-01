@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation'
 import PageSection from '@/components/PageSection'
 import CardArea from '@/components/CardArea'
 import PostSummary, { PostExcerpt } from '@/components/PostSummary'
+import TrackedLink from '@/components/TrackedLink'
 import { createDataSummary } from '@/data/data-summary-creator'
-import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
 import { getAbsoluteUrl, getSeoTitle, getSiteSettings } from '@/lib/site'
 
@@ -52,17 +52,27 @@ const Page = async (props: { searchParams: Promise<Record<string, string>> }) =>
 
         <CardArea grid>
           {page > 1 && (
-            <Link href={`/posts?page=${page - 1}`} className="card">
+            <TrackedLink
+              href={`/posts?page=${page - 1}`}
+              className="card"
+              eventName="post_pagination_clicked"
+              eventProperties={{ direction: 'newer', from_page: page, to_page: page - 1 }}
+            >
               {'<<'} See Newer Posts
-            </Link>
+            </TrackedLink>
           )}
 
           {page === 1 && <div className="card disabled">Newest Posts</div>}
 
           {hasMore && (
-            <Link href={`/posts?page=${page + 1}`} className="card">
+            <TrackedLink
+              href={`/posts?page=${page + 1}`}
+              className="card"
+              eventName="post_pagination_clicked"
+              eventProperties={{ direction: 'older', from_page: page, to_page: page + 1 }}
+            >
               See Older Posts {'>>'}
-            </Link>
+            </TrackedLink>
           )}
         </CardArea>
       </PageSection>
