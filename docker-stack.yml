@@ -15,7 +15,7 @@ services:
         max_attempts: 3
       labels:
         - "traefik.enable=true"
-        - "traefik.http.routers.${TRAEFIK_ROUTER_NAME:-jmurth-site}.rule=Host(`${SITE_HOST:-jmurth.co.uk}`)"
+        - "traefik.http.routers.${TRAEFIK_ROUTER_NAME:-jmurth-site}.rule=Host(`${SITE_HOST:-jmurth.co.uk}`) || Host(`www.${SITE_HOST:-jmurth.co.uk}`)"
         - "traefik.http.services.${TRAEFIK_SERVICE_NAME:-jmurth-site}.loadbalancer.server.port=3000"
         - "traefik.http.routers.${TRAEFIK_ROUTER_NAME:-jmurth-site}.service=${TRAEFIK_SERVICE_NAME:-jmurth-site}"
     environment:
