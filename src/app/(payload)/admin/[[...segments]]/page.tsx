@@ -15,19 +15,10 @@ type Args = {
   }>
 }
 
-const normalizeParams = async (params: Args['params']) => {
-  const resolvedParams = await params
-
-  return {
-    ...resolvedParams,
-    segments: resolvedParams?.segments?.length ? resolvedParams.segments : ['login'],
-  }
-}
-
 export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
-  generatePageMetadata({ config, params: normalizeParams(params), searchParams })
+  generatePageMetadata({ config, params, searchParams })
 
 const Page = ({ params, searchParams }: Args) =>
-  RootPage({ config, params: normalizeParams(params), searchParams, importMap })
+  RootPage({ config, params, searchParams, importMap })
 
 export default Page
