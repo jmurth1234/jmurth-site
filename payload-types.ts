@@ -248,6 +248,21 @@ export interface Project {
             blockName?: string | null;
             blockType: 'formBlock';
           }
+        | {
+            /**
+             * e.g. job title. Falls back to Site Settings job title if left blank.
+             */
+            eyebrow?: string | null;
+            heading?: string | null;
+            /**
+             * Falls back to Site Settings professional bio if left blank.
+             */
+            bio?: string | null;
+            showProfileLinks?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'profile-overview';
+          }
       )[]
     | null;
   updatedAt: string;
@@ -319,6 +334,21 @@ export interface ProjectCategory {
             id?: string | null;
             blockName?: string | null;
             blockType: 'formBlock';
+          }
+        | {
+            /**
+             * e.g. job title. Falls back to Site Settings job title if left blank.
+             */
+            eyebrow?: string | null;
+            heading?: string | null;
+            /**
+             * Falls back to Site Settings professional bio if left blank.
+             */
+            bio?: string | null;
+            showProfileLinks?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'profile-overview';
           }
       )[]
     | null;
@@ -595,6 +625,21 @@ export interface Page {
             blockName?: string | null;
             blockType: 'formBlock';
           }
+        | {
+            /**
+             * e.g. job title. Falls back to Site Settings job title if left blank.
+             */
+            eyebrow?: string | null;
+            heading?: string | null;
+            /**
+             * Falls back to Site Settings professional bio if left blank.
+             */
+            bio?: string | null;
+            showProfileLinks?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'profile-overview';
+          }
       )[]
     | null;
   updatedAt: string;
@@ -668,6 +713,21 @@ export interface Post {
             id?: string | null;
             blockName?: string | null;
             blockType: 'formBlock';
+          }
+        | {
+            /**
+             * e.g. job title. Falls back to Site Settings job title if left blank.
+             */
+            eyebrow?: string | null;
+            heading?: string | null;
+            /**
+             * Falls back to Site Settings professional bio if left blank.
+             */
+            bio?: string | null;
+            showProfileLinks?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'profile-overview';
           }
       )[]
     | null;
@@ -871,6 +931,16 @@ export interface ProjectsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'profile-overview'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              bio?: T;
+              showProfileLinks?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -915,6 +985,16 @@ export interface ProjectCategoriesSelect<T extends boolean = true> {
               enableIntro?: T;
               introContent?: T;
               introHtml?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'profile-overview'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              bio?: T;
+              showProfileLinks?: T;
               id?: T;
               blockName?: T;
             };
@@ -966,6 +1046,16 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        'profile-overview'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              bio?: T;
+              showProfileLinks?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1012,6 +1102,16 @@ export interface PostsSelect<T extends boolean = true> {
               enableIntro?: T;
               introContent?: T;
               introHtml?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'profile-overview'?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              bio?: T;
+              showProfileLinks?: T;
               id?: T;
               blockName?: T;
             };

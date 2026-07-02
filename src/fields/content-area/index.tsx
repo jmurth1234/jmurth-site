@@ -97,6 +97,44 @@ export const FormBlock: Block = {
   },
 }
 
+export const ProfileOverviewBlock: Block = {
+  slug: 'profile-overview',
+  labels: {
+    singular: 'Profile Overview',
+    plural: 'Profile Overviews',
+  },
+  fields: [
+    {
+      name: 'eyebrow',
+      type: 'text',
+      label: 'Eyebrow',
+      admin: {
+        description: 'e.g. job title. Falls back to Site Settings job title if left blank.',
+      },
+    },
+    {
+      name: 'heading',
+      type: 'text',
+      label: 'Heading',
+      defaultValue: 'What I build',
+    },
+    {
+      name: 'bio',
+      type: 'textarea',
+      label: 'Bio',
+      admin: {
+        description: 'Falls back to Site Settings professional bio if left blank.',
+      },
+    },
+    {
+      name: 'showProfileLinks',
+      type: 'checkbox',
+      label: 'Show profile links',
+      defaultValue: true,
+    },
+  ],
+}
+
 const ContentArea: Field = {
   name: 'contentArea',
   type: 'blocks',
@@ -104,7 +142,7 @@ const ContentArea: Field = {
     singular: 'Content Area',
     plural: 'Content Areas',
   },
-  blocks: [MarkdownBlock, RichTextArea, ImageBlock, FormBlock],
+  blocks: [MarkdownBlock, RichTextArea, ImageBlock, FormBlock, ProfileOverviewBlock],
 }
 
 export default ContentArea

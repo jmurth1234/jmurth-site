@@ -12,36 +12,10 @@ import {
   getSeoDescription,
   getSeoTitle,
   getSiteSettings,
-  SiteSettingsLike,
 } from '@/lib/site'
 
-function ProfileOverview({ siteSettings }: { siteSettings?: SiteSettingsLike | null }) {
-  const profileLinks = getProfileLinks(siteSettings)
-  const bio = siteSettings?.professionalBio || getSeoDescription(siteSettings)
-
-  if (!bio && !profileLinks.length) return null
-
-  return (
-    <section className="profile-overview">
-      <div>
-        <p className="eyebrow">{getJobTitle(siteSettings)}</p>
-        <h2>What I build</h2>
-        {bio && <p>{bio}</p>}
-      </div>
-      {!!profileLinks.length && (
-        <ul>
-          {profileLinks.map((link) => (
-            <li key={link.url}>
-              <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-link">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  )
-}
+const hasProfileOverview = (page: { contentArea?: { blockType: string }[] | null }) =>
+  !!page.contentArea?.some((area) => area.blockType === 'profile-overview')
 
 const Page = async (props: { params: Promise<{ pageSlug: string[] }> }) => {
   const { pageSlug } = await props.params
@@ -74,25 +48,24 @@ const Page = async (props: { params: Promise<{ pageSlug: string[] }> }) => {
 
   return (
     <main>
-      {page.url === '/about' && (
+      {hasProfileOverview(page) && (
         <JsonLd
           data={{
             '@context': 'https://schema.org',
             '@type': 'Person',
             name: getPersonName(siteSettings),
             jobTitle: getJobTitle(siteSettings),
-            url: getAbsoluteUrl('/about', siteSettings),
+            url: getAbsoluteUrl(page.url || '/', siteSettings),
             sameAs: getProfileLinks(siteSettings).map((link) => link.url),
             description: getSeoDescription(siteSettings),
           }}
         />
       )}
       <PageHeader title={page.title} />
-      {page.url === '/about' && <ProfileOverview siteSettings={siteSettings} />}
       <article className="content">
         {page?.contentArea?.map((area) => (
           <div key={area.id} data-area={area.blockType}>
-            <ContentArea area={area} leftAlign />
+            <ContentArea area={area} siteSettings={siteSettings} leftAlign />
           </div>
         ))}
       </article>
@@ -127,7 +100,7 @@ export async function generateMetadata(
 
   const path = `/${params.pageSlug.join('/')}`
   const description =
-    page.description || (page.url === '/about' ? getSeoDescription(siteSettings) : undefined)
+    page.description || (hasProfileOverview(page) ? getSeoDescription(siteSettings) : undefined)
 
   return {
     title: `${page.title} | ${metadata.title?.absolute || getSeoTitle(siteSettings)}`,
