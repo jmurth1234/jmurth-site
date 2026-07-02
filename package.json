@@ -20,12 +20,12 @@
   "dependencies": {
     "@lexical/headless": "0.41.0",
     "@lexical/markdown": "0.41.0",
-    "@payloadcms/db-mongodb": "^3.84.1",
-    "@payloadcms/live-preview-react": "^3.84.1",
-    "@payloadcms/next": "^3.84.1",
-    "@payloadcms/plugin-form-builder": "^3.84.1",
-    "@payloadcms/richtext-lexical": "^3.84.1",
-    "@payloadcms/ui": "^3.84.1",
+    "@payloadcms/db-mongodb": "^3.85.2",
+    "@payloadcms/live-preview-react": "^3.85.2",
+    "@payloadcms/next": "^3.85.2",
+    "@payloadcms/plugin-form-builder": "^3.85.2",
+    "@payloadcms/richtext-lexical": "^3.85.2",
+    "@payloadcms/ui": "^3.85.2",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.19",
     "babel-plugin-react-compiler": "1.0.0",
@@ -36,8 +36,8 @@
     "html2plaintext": "^2.1.4",
     "lexical": "0.41.0",
     "marked": "^18.0.3",
-    "next": "16.2.4",
-    "payload": "^3.84.1",
+    "next": "16.2.10",
+    "payload": "^3.85.2",
     "posthog-js": "^1.396.4",
     "react": "19.2.5",
     "react-dom": "19.2.5",
@@ -68,6 +68,16 @@
       "esbuild",
       "sharp",
       "unrs-resolver"
-    ]
+    ],
+    "overrides": {
+      "fast-uri": ">=3.1.2",
+      "ws": ">=8.21.0",
+      "postcss": ">=8.5.10",
+      "brace-expansion@5": ">=5.0.6",
+      "gray-matter>js-yaml": "^3.15.0",
+      "js-yaml": ">=4.2.0",
+      "esbuild": ">=0.28.1",
+      "@babel/core": ">=7.29.6"
+    }
   }
 }
