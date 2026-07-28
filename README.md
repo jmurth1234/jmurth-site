@@ -51,16 +51,18 @@ For production Docker Swarm deployment, set `PAYLOAD_SECRET` in the environment 
 ./deploy.sh
 ```
 
-The deployment script builds the image with pnpm, tags it with the current commit, and
-deploys `docker-stack.yml`. `SITE_URL`, `PAYLOAD_PUBLIC_SITE_URL`, and
-`NEXT_PUBLIC_SITE_URL` default to `https://jmurth.co.uk` and can be overridden for
-another domain. Traefik serves the site on host port `3333`; its insecure dashboard is
-mapped to host port `3334` for server-side debugging only.
+The deployment script builds the image with pnpm, gives it a unique tag derived from
+the current commit and build time, and deploys `docker-stack.yml`. It waits for the
+Swarm services to converge and smoke tests the site through Traefik before succeeding.
+`SITE_URL`, `PAYLOAD_PUBLIC_SITE_URL`, and `NEXT_PUBLIC_SITE_URL` default to
+`https://jmurth.co.uk` and can be overridden for another domain. Traefik serves the
+site on host port `3333`; its insecure dashboard is mapped to host port `3334` for
+server-side debugging only.
 
 For test deployments alongside the live container, override `STACK_NAME`, `HTTP_PORT`,
 `TRAEFIK_DASHBOARD_PORT`, and `SITE_HOST` so the test stack does not register the same
 Traefik host rule as production. Set `SKIP_BUILD=true` to deploy an image tag that has
-already been built.
+already been built, and set `TAG` to that existing tag.
 
 ## Content Management
 
