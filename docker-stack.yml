@@ -12,7 +12,6 @@ services:
         failure_action: rollback
       restart_policy:
         condition: on-failure
-        max_attempts: 3
       labels:
         - "traefik.enable=true"
         - "traefik.http.routers.${TRAEFIK_ROUTER_NAME:-jmurth-site}.rule=Host(`${SITE_HOST:-jmurth.co.uk}`) || Host(`www.${SITE_HOST:-jmurth.co.uk}`)"
