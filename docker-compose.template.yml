@@ -16,6 +16,8 @@ services:
       - PORT=3000
     depends_on:
       - mongodb
+    volumes:
+      - media_data:/app/media
     networks:
       - app-network
 
@@ -32,3 +34,4 @@ networks:
 
 volumes:
   mongodb_data:
+  media_data:

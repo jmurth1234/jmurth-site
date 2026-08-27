@@ -52,6 +52,11 @@ COPY --from=builder /app/public ./public
 RUN mkdir .next
 RUN chown nextjs:nodejs .next
 
+# Payload writes uploaded files here. Keep the directory writable by the
+# unprivileged app user and use a volume to persist its contents.
+RUN mkdir media
+RUN chown nextjs:nodejs media
+
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
