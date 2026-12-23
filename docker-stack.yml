@@ -67,7 +67,7 @@ services:
       - app-network
 
   traefik:
-    image: traefik:v3.3
+    image: traefik:v3.6.1
     logging:
       driver: json-file
       options:
